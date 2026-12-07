@@ -1,0 +1,45 @@
+/* =====================================================
+   Professional LMS - scroll-fx.css
+   Works with js/scroll-fx.js. Each element gets --p (0 to 1) from its scroll position.
+   Tweak the numbers below to make the motion stronger or softer.
+   ===================================================== */
+
+/* fade + rise + un-blur, driven by scroll (uses translate/scale so hover and tilt effects still work) */
+.fx [data-fx]{
+  opacity:var(--p,0)!important;
+  translate:0 calc((1 - var(--p,0)) * 70px);
+  scale:calc(.94 + var(--p,0) * .06);
+  filter:blur(calc((1 - var(--p,0)) * 8px));
+}
+/* the old card pop-in is replaced by the scroll version */
+.fx #grid .course{animation:none!important}
+
+/* every 2nd card in a row comes from a little lower for a staggered wave */
+.fx .cards3>[data-fx]:nth-child(2),.fx .bento>[data-fx]:nth-child(even),
+.fx #grid>[data-fx]:nth-child(even),.fx .step[data-fx]:nth-child(2){translate:0 calc((1 - var(--p,0)) * 110px)}
+
+/* side columns slide in from the side */
+.fx .f-grid>[data-fx]:first-child,.fx .contact li[data-fx]{translate:calc((1 - var(--p,0)) * -60px) 0}
+
+/* the big demo panel opens up like a window */
+.fx .demo[data-fx]{scale:calc(.86 + var(--p,0) * .14);clip-path:inset(calc((1 - var(--p,0)) * 12%) calc((1 - var(--p,0)) * 8%) round 40px);filter:none}
+
+/* section titles: words light up one by one as you scroll */
+.fx .fx-w{
+  opacity:clamp(.12, calc(var(--hp,0) * (var(--n) + 2) - var(--i)), 1);
+  transition:opacity .15s linear;
+}
+.fx h2 .fx-w.grad{opacity:1}
+
+/* eyebrow line grows with scroll */
+.fx .eyebrow[data-fx]::before{width:calc(var(--p,0) * 30px)}
+
+/* hero drifts up and fades as you leave it */
+.fx .hero-inner>div:first-child{translate:0 calc(var(--hero,0) * -90px);opacity:calc(1 - var(--hero,0) * .9)}
+.fx .hero .dash{translate:0 calc(var(--hero,0) * 60px);scale:calc(1 - var(--hero,0) * .08)}
+
+/* magnetic buttons glide back smoothly */
+.fx .btn,.fx .arrow,.fx .totop,.fx .soc a{transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s}
+
+/* plan and course hover still lift on top of the scroll position */
+.fx .plan[data-fx]:hover,.fx .step[data-fx]:hover{filter:none}

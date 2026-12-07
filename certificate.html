@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Certificate | Professional LMS Platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='5' transform='rotate(45 16 16)' fill='%238b5cf6'/%3E%3C/svg%3E">
+<script>
+  try { var t = localStorage.getItem('lms-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-aurora.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/theme-obsidian.css">
+</head>
+<body class="app-body">
+<div class="cert-wrap">
+  <div>
+    <div class="cert-actions">
+      <a class="btn btn-ghost" href="dashboard.html#certificates">&larr; Back to dashboard</a>
+      <button class="btn btn-green" type="button" id="printBtn">Download / Print PDF</button>
+    </div>
+    <div class="certificate" id="cert" hidden>
+      <span class="c-corner a"></span><span class="c-corner b"></span>
+      <div class="brand"><i></i>Professional LMS Platform</div>
+      <h1>Certificate</h1>
+      <div class="sub">of completion</div>
+      <div class="what" style="margin-top:4%">This certifies that</div>
+      <div class="who" id="cWho"></div>
+      <div class="line"></div>
+      <div class="what">has successfully completed the course</div>
+      <div class="course-n" id="cCourse"></div>
+      <div class="foot">
+        <div><b id="cDate"></b>Date completed</div>
+        <div class="seal2">&#9733;</div>
+        <div><b id="cInstr"></b>Instructor</div>
+      </div>
+      <div class="cert-code" id="cCode"></div>
+    </div>
+    <div class="empty-box" id="cMsg" hidden></div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/certificate.js"></script>
+</body>
+</html>

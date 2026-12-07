@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Login | Professional LMS Platform</title>
+
+<script>
+  try { var t = localStorage.getItem('lms-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-aurora.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/theme-obsidian.css">
+</head>
+<body data-page="login">
+<div class="auth">
+
+  <!-- ===== left: animated brand panel ===== -->
+  <aside class="auth-side">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <a href="index.html" class="logo"><i></i>Professional LMS</a>
+
+    <div class="side-body">
+      <span class="tag"><i></i> Welcome back</span>
+      <h2>Pick up where you left off</h2>
+      <p>Sign in to continue your courses, track your progress and manage your learning in one place.</p>
+      <ul class="side-list">
+        <li style="--i:0">Continue your courses on any device</li>
+        <li style="--i:1">See your progress and scores in real time</li>
+        <li style="--i:2">Download your certificates anytime</li>
+      </ul>
+    </div>
+
+    <div class="side-cards" aria-hidden="true">
+      <div class="gcard"><small>Course completion</small><b>87%</b><div class="mini"><i style="--w:87%"></i></div></div>
+      <div class="gcard g2"><small>Certificates issued</small><b>+24</b><div class="mini"><i style="--w:60%"></i></div></div>
+    </div>
+  </aside>
+
+  <!-- ===== right: form ===== -->
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="back">&larr; Back to home</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"><span class="moon">&#9790;</span><span class="sun">&#9728;</span></button>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+
+        <!-- LOGIN VIEW -->
+        <div class="pane active" id="viewLogin">
+          <h1 class="a-in" style="--i:0">Sign in</h1>
+          <p class="muted a-in" style="--i:1">New here? <a href="register.html" class="link">Create an account</a></p>
+
+          <div class="social a-in" style="--i:2">
+            <button type="button" class="btn btn-ghost" data-social="Google"><b>G</b> Google</button>
+            <button type="button" class="btn btn-ghost" data-social="Microsoft"><b>M</b> Microsoft</button>
+          </div>
+          <div class="or a-in" style="--i:3"><span>or continue with email</span></div>
+
+          <form id="loginForm" novalidate>
+            <p class="form-error" id="loginError" role="alert"></p>
+
+            <div class="field a-in" style="--i:4">
+              <input id="lEmail" name="email" type="email" placeholder=" " autocomplete="username" required>
+              <label for="lEmail">Email address</label>
+              <p class="msg"></p>
+            </div>
+
+            <div class="field a-in" style="--i:5">
+              <input id="lPass" name="password" type="password" placeholder=" " autocomplete="current-password" required>
+              <label for="lPass">Password</label>
+              <button type="button" class="eye" aria-label="Show password">
+                <svg class="show" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+              </button>
+              <p class="msg"></p>
+            </div>
+
+            <div class="row-between a-in" style="--i:6">
+              <label class="check"><input type="checkbox" name="remember"><span class="box"></span>Remember me</label>
+              <a href="#" class="link" data-view="viewForgot">Forgot password?</a>
+            </div>
+
+            <button class="btn btn-green full btn-shine a-in" style="--i:7" type="submit"><span class="t">Sign in</span></button>
+          </form>
+          <p class="tiny a-in" style="--i:8">Protected by secure sign-in.</p>
+        </div>
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <div class="pane" id="viewForgot">
+          <h1 class="a-in" style="--i:0">Reset password</h1>
+          <p class="muted a-in" style="--i:1">Enter your email and we'll send you a link to reset your password.</p>
+          <form id="forgotForm" novalidate>
+            <p class="form-error" id="forgotError" role="alert"></p>
+            <div class="field a-in" style="--i:2">
+              <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required>
+              <label for="fEmail">Email address</label>
+              <p class="msg"></p>
+            </div>
+            <button class="btn btn-green full btn-shine a-in" style="--i:3" type="submit"><span class="t">Send reset link</span></button>
+          </form>
+          <p class="switch-line a-in" style="--i:4"><a href="#" class="link" data-view="viewLogin">&larr; Back to sign in</a></p>
+        </div>
+
+        <!-- SUCCESS VIEW -->
+        <div class="pane" id="viewDone">
+          <div class="done-view">
+            <svg class="tick" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+            <h1 id="doneTitle">Welcome back!</h1>
+            <p class="muted" id="doneText" style="margin-bottom:0">Signing you in...</p>
+            <div class="redir" id="redir"><i></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

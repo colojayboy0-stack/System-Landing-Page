@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reset Password | Professional LMS Platform</title>
+
+<script>
+  try { var t = localStorage.getItem('lms-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-aurora.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/theme-obsidian.css">
+</head>
+<body data-page="reset">
+<div class="auth">
+
+  <!-- ===== left: animated brand panel ===== -->
+  <aside class="auth-side">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <a href="index.html" class="logo"><i></i>Professional LMS</a>
+
+    <div class="side-body">
+      <span class="tag"><i></i> Account security</span>
+      <h2>Choose a new password</h2>
+      <p>Pick a strong password you have not used before. Your reset link works once and expires after 30 minutes.</p>
+      <ul class="side-list">
+        <li style="--i:0">At least 8 characters</li>
+        <li style="--i:1">A mix of letters and numbers</li>
+        <li style="--i:2">Add a symbol for extra strength</li>
+      </ul>
+    </div>
+
+    <div class="side-cards" aria-hidden="true">
+      <div class="gcard"><small>Course completion</small><b>87%</b><div class="mini"><i style="--w:87%"></i></div></div>
+      <div class="gcard g2"><small>Certificates issued</small><b>+24</b><div class="mini"><i style="--w:60%"></i></div></div>
+    </div>
+  </aside>
+
+  <!-- ===== right: form ===== -->
+  <main class="auth-main">
+    <div class="auth-top">
+      <a href="index.html" class="back">&larr; Back to home</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"><span class="moon">&#9790;</span><span class="sun">&#9728;</span></button>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+
+        <!-- RESET VIEW -->
+        <div class="pane active" id="viewReset">
+          <h1 class="a-in" style="--i:0">Reset password</h1>
+          <p class="muted a-in" style="--i:1">Enter and confirm your new password below.</p>
+          <form id="resetForm" novalidate>
+            <p class="form-error" id="resetError" role="alert"></p>
+
+            <div class="field a-in" style="--i:2">
+              <input id="nPass" name="password" type="password" placeholder=" " autocomplete="new-password" required>
+              <label for="nPass">New password</label>
+              <button type="button" class="eye" aria-label="Show password">
+                <svg class="show" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+              </button>
+              <p class="msg"></p>
+            </div>
+            <div class="meter a-in" style="--i:3" id="meter" data-l="0"><i></i><i></i><i></i><i></i></div>
+            <p class="meter-t a-in" style="--i:3" id="meterText">Use 8+ characters with letters, numbers and a symbol.</p>
+
+            <div class="field a-in" style="--i:4">
+              <input id="nPass2" name="password_confirmation" type="password" placeholder=" " autocomplete="new-password" required>
+              <label for="nPass2">Confirm new password</label>
+              <p class="msg"></p>
+            </div>
+
+            <button class="btn btn-green full btn-shine a-in" style="--i:5" type="submit"><span class="t">Update password</span></button>
+          </form>
+          <p class="switch-line a-in" style="--i:6"><a href="login.html" class="link">&larr; Back to sign in</a></p>
+        </div>
+
+        <!-- SUCCESS VIEW -->
+        <div class="pane" id="viewDone">
+          <div class="done-view">
+            <svg class="tick" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+            <h1 id="doneTitle">Password updated!</h1>
+            <p class="muted" id="doneText" style="margin-bottom:0">Taking you to sign in...</p>
+            <div class="redir" id="redir"><i></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

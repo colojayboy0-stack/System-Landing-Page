@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Dashboard | Professional LMS Platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='5' transform='rotate(45 16 16)' fill='%238b5cf6'/%3E%3C/svg%3E">
+<script>
+  try { var t = localStorage.getItem('lms-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-aurora.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/theme-obsidian.css">
+</head>
+<body class="app-body">
+<div class="app">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a href="index.html" class="logo"><i></i>Professional LMS</a>
+    <span class="side-label">Learn</span>
+    <button class="nav-item" data-view="overview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Overview</button>
+    <button class="nav-item" data-view="learning" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>My learning<span class="count" id="c-learning"></span></button>
+    <button class="nav-item" data-view="browse" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Browse courses</button>
+    <button class="nav-item" data-view="certificates" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>Certificates<span class="count" id="c-certificates"></span></button>
+    <span class="side-label">Account</span>
+    <button class="nav-item" data-view="settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</button>
+    <a class="nav-item" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Back to website</a>
+    <div class="side-foot">
+      <div class="help-card"><b>Need help?</b>Our team can help you set up courses for your school or company.<br><a href="index.html#demo">Contact us &rarr;</a></div>
+      <button class="nav-item" id="logoutBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main-col">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">&#9776;</button>
+      <div><span class="crumb" id="crumb">Dashboard</span><h1 id="pageTitle">Overview</h1></div>
+      <label class="top-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topSearch" type="search" placeholder="Search courses..." aria-label="Search courses"></label>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme"><span class="moon">&#9790;</span><span class="sun">&#9728;</span></button>
+      <a class="user-chip" href="dashboard.html#settings" title="Your profile"><span class="av" id="uAv"></span><span id="uName"></span></a>
+    </header>
+    <main class="content" id="content">
+
+      <!-- OVERVIEW -->
+      <section class="panel" data-panel="overview">
+        <div class="hello">
+          <div><small id="today"></small><h2 id="greet">Welcome back</h2><p id="greetSub">Here is what is happening with your learning.</p></div>
+          <a class="btn" href="#browse" data-go="browse">Explore courses &rarr;</a>
+        </div>
+        <div class="stats4">
+          <div class="stat-box"><span class="stat-ico"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><div><b><span id=sEnrolled>0</span></b><small>Courses enrolled</small></div></div>
+          <div class="stat-box"><span class="stat-ico"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><b><span id=sActive>0</span></b><small>In progress</small></div></div>
+          <div class="stat-box"><span class="stat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span><div><b><span id=sDone>0</span></b><small>Completed</small></div></div>
+          <div class="stat-box"><span class="stat-ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg></span><div><b><span id=sAvg>0</span>%</b><small>Average progress</small></div></div>
+        </div>
+        <div class="block">
+          <div class="p-head"><div><h2>Continue learning</h2><p>Pick up right where you left off.</p></div></div>
+          <div id="resume"></div>
+        </div>
+        <div class="block">
+          <div class="p-head"><div><h2>Recommended for you</h2><p>Popular courses you have not started yet.</p></div><a href="#browse" data-go="browse" class="link">See all &rarr;</a></div>
+          <div class="grid" id="recGrid"></div>
+        </div>
+      </section>
+
+      <!-- MY LEARNING -->
+      <section class="panel" data-panel="learning">
+        <div class="p-head"><div><h2>My learning</h2><p>All the courses you are enrolled in.</p></div>
+          <div class="seg" id="learnSeg"><button class="on" data-f="all" type="button">All</button><button data-f="active" type="button">In progress</button><button data-f="done" type="button">Completed</button></div>
+        </div>
+        <div class="grid" id="myGrid"></div>
+      </section>
+
+      <!-- BROWSE -->
+      <section class="panel" data-panel="browse">
+        <div class="p-head"><div><h2>Browse courses</h2><p>Click a course to see what you will learn, then enroll.</p></div>
+          <div class="seg" id="catSeg"><button class="on" data-f="all" type="button">All</button><button data-f="Development" type="button">Development</button><button data-f="Business" type="button">Business</button><button data-f="Design" type="button">Design</button><button data-f="Marketing" type="button">Marketing</button></div>
+        </div>
+        <div class="grid" id="allGrid"></div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="panel" data-panel="certificates">
+        <div class="p-head"><div><h2>Certificates</h2><p>Finish every lesson in a course to earn its certificate.</p></div></div>
+        <div class="cert-list" id="certList"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" data-panel="settings">
+        <div class="p-head"><div><h2>Settings</h2><p>Manage your profile, password and appearance.</p></div></div>
+        <div class="settings">
+          <form class="s-card" id="nameForm" novalidate>
+            <div class="profile-top"><span class="av" id="pAv"></span><div><b id="pName"></b><small id="pRole"></small></div></div>
+            <h3>Profile</h3><p>This name appears on your certificates.</p>
+            <label class="fld">Full name<input name="name" id="fName" autocomplete="name" required><span class="err"></span></label>
+            <label class="fld">Email<input id="fEmail" readonly></label>
+            <label class="fld">Member since<input id="fSince" readonly></label>
+            <button class="btn btn-green" type="submit">Save changes</button>
+          </form>
+          <div style="display:grid;gap:22px">
+            <form class="s-card" id="pwForm" novalidate>
+              <h3>Change password</h3><p>Use at least 8 characters with letters and numbers.</p>
+              <label class="fld">Current password<input type="password" name="current_password" autocomplete="current-password"><span class="err"></span></label>
+              <label class="fld">New password<input type="password" name="password" autocomplete="new-password"><span class="err"></span></label>
+              <label class="fld">Confirm new password<input type="password" name="password_confirmation" autocomplete="new-password"><span class="err"></span></label>
+              <button class="btn btn-green" type="submit">Update password</button>
+            </form>
+            <div class="s-card">
+              <h3>Appearance</h3><p>Choose how the platform looks on this device.</p>
+              <div class="theme-pick" id="themePick"><button type="button" data-t="dark">&#9790; Dark</button><button type="button" data-t="light">&#9728; Light</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/course-modal.js"></script>
+<script src="js/app-shell.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
