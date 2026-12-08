@@ -1,4 +1,4 @@
-# Professional LMS Platform v8.1 (enhanced, free)
+# Professional LMS Platform v8.1
 
 HTML + CSS + JavaScript front end, PHP + MySQL back end. Runs on XAMPP.
 
